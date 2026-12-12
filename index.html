@@ -3,25 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Florian H&ouml;veler</title>
-    <meta name="description" content="Florian H&ouml;veler. Software developer in Bremen, Germany. Full-stack web platforms, API integrations, and cloud infrastructure.">
+    <title data-de="Florian Höveler | Softwareentwickler in Bremen">Florian Höveler | Software Developer in Bremen</title>
+    <meta name="description" data-de="Florian Höveler, Softwareentwickler aus Bremen. Webplattformen, APIs und Cloud-Infrastruktur." content="Florian H&ouml;veler. Software developer in Bremen, Germany. Full-stack web platforms, API integrations, and cloud infrastructure.">
     <link rel="canonical" href="https://florianhv.de/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://florianhv.de/">
-    <meta property="og:title" content="Florian H&ouml;veler | Software Developer">
-    <meta property="og:description" content="Full-stack software developer in Bremen, Germany. Web platforms, API integrations, and cloud infrastructure.">
+    <meta property="og:title" data-de="Florian Höveler | Softwareentwickler" content="Florian H&ouml;veler | Software Developer">
+    <meta property="og:description" data-de="Webplattformen, APIs und Cloud-Infrastruktur. Florian Höveler, Softwareentwickler aus Bremen." content="Full-stack software developer in Bremen, Germany. Web platforms, API integrations, and cloud infrastructure.">
     <meta property="og:image" content="https://florianhv.de/img/og-image.jpg">
+    <meta property="og:image:alt" content="Florian Höveler above a pixel art view of Bremen and the Weser" data-de="Florian Höveler über einer Pixelansicht von Bremen und der Weser">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:locale" data-de="de_DE" content="en_US">
+    <meta property="og:locale:alternate" data-de="en_US" content="de_DE">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Florian H&ouml;veler | Software Developer">
-    <meta name="twitter:description" content="Full-stack software developer from Bremen. Web platforms, API integrations, and cloud infrastructure.">
+    <meta name="twitter:title" data-de="Florian Höveler | Softwareentwickler" content="Florian H&ouml;veler | Software Developer">
+    <meta name="twitter:description" data-de="Webplattformen, APIs und Cloud-Infrastruktur. Florian Höveler, Softwareentwickler aus Bremen." content="Full-stack software developer from Bremen. Web platforms, API integrations, and cloud infrastructure.">
     <meta name="twitter:image" content="https://florianhv.de/img/og-image.jpg">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#fcf8ed">
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/shared.js"></script>
+    <script type="module" src="js/bremen.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <script type="application/ld+json">
     {
@@ -48,63 +53,128 @@
     }
     </script>
 </head>
-<body>
-
-<main class="page">
-
-    <header data-reveal style="--d:0">
-        <div class="photo-wrap">
-            <picture>
-                <source srcset="img/photo.webp" type="image/webp">
-                <img class="photo" src="img/photo2.jpg" alt="Florian H&ouml;veler" width="208" height="208" fetchpriority="high">
-            </picture>
-        </div>
-        <div>
-            <h1 class="name">Florian<br>H&ouml;veler</h1>
-            <p class="meta" data-i18n="meta" style="--vt:meta">Software Developer from Bremen, at <a href="https://novadigitalgroup.de/" target="_blank" rel="noopener">Nova&nbsp;Digital&nbsp;Solutions</a>.</p>
-        </div>
-    </header>
-
-    <p class="about" data-i18n="about" data-reveal style="--d:100;--vt:about">
-        I design, build, and maintain production web platforms across the full
-        stack. From architecture and API integrations to quality assurance
-        and cloud infrastructure.
-    </p>
-
-    <div class="stack" data-reveal style="--d:180"><span>TypeScript</span><span>Go</span><span>React</span><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>Docker</span><span>Kubernetes</span><span>Azure</span></div>
-
-    <hr data-reveal style="--d:240">
-
-    <nav aria-label="Contact and profiles" data-reveal style="--d:300">
-        <a href="blog/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
-            Blog
-        </a>
-        <a href="mailto:moin@florianhv.de">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-            moin@florianhv.de
-        </a>
-        <a href="https://www.linkedin.com/in/fhoeveler/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.064 2.064 0 1 1 0-4.128 2.064 2.064 0 0 1 0 4.128zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-        </a>
-        <a href="https://github.com/florianhv" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            GitHub
-        </a>
+<body id="top">
+<a class="skip" href="#main" data-de="Zum Inhalt">Skip to content</a>
+<header class="wrap masthead">
+    <a class="brand" aria-label="florianhv" href="#top">
+        <img src="img/flo.png" alt="" width="48" height="48">
+        <span>florianhv</span>
+    </a>
+    <nav>
+        <a href="#about" data-de="Über mich">About</a>
+        <a href="blog/">Blog</a>
+        <a class="contact-link" href="#contact" data-de="Kontakt">Contact</a>
     </nav>
+    <div class="settings">
+        <button class="language" type="button" hidden>
+            <span lang="de">DE</span><span aria-hidden="true">/</span><span lang="en">EN</span>
+        </button>
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="moon" width="20" height="20" aria-hidden="true"><use href="img/icons.svg#moon"/></svg>
+            <svg class="sun" width="20" height="20" aria-hidden="true"><use href="img/icons.svg#sun"/></svg>
+        </button>
+    </div>
+</header>
+<main id="main">
+    <div class="cover">
+        <canvas class="weser" width="840" height="375" aria-hidden="true" hidden></canvas>
+        <svg class="skyline" aria-hidden="true" viewBox="0 0 840 375" preserveAspectRatio="xMidYMin slice">
+            <defs>
+                <g id="hands">
+                    <path id="hour" d="M0 0V-3" transform="rotate(305)"/>
+                    <path id="minute" d="M0 0V-5" transform="rotate(60)"/>
+                </g>
+            </defs>
+            <use href="#hands" x="553.5" y="134.5"/>
+            <use href="#hands" x="605.5" y="134.5"/>
+        </svg>
+        <div class="wrap intro">
+            <p class="location">
+                <svg width="20" height="20" aria-hidden="true"><use href="img/icons.svg#pin"/></svg>
+                Bremen, DE
+                <time class="clock" hidden></time>
+            </p>
+            <h1>Florian<br>Höveler<span aria-hidden="true"></span></h1>
+            <p class="role">
+                <span data-de="Softwareentwickler bei">Software developer at</span>
+                <a href="https://novadigitalgroup.de/">Nova Digital Solutions<span class="external" aria-hidden="true">↗</span></a>
+            </p>
+            <div class="connect">
+                <a class="email" href="mailto:moin@florianhv.de">
+                    <svg width="20" height="20" aria-hidden="true"><use href="img/icons.svg#mail"/></svg>
+                    moin@florianhv.de
+                </a>
+                <a href="https://github.com/florianhv" aria-label="GitHub"><svg width="23" height="23" aria-hidden="true"><use href="img/icons.svg#github"/></svg></a>
+                <a href="https://www.linkedin.com/in/fhoeveler/" aria-label="LinkedIn"><svg width="22" height="22" aria-hidden="true"><use href="img/icons.svg#linkedin"/></svg></a>
+            </div>
+        </div>
+        <button class="motion" type="button" hidden>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="pause" d="M1 1h4v10H1zM7 1h4v10H7z"/>
+                <path class="play" d="M2 0h2v1h2v2h2v1h2v1h2v2h-2v1H8v1H6v2H4v1H2z"/>
+            </svg>
+        </button>
+    </div>
 
-    <footer data-reveal style="--d:360">
-        <span>&copy; 2026</span>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <a href="impressum.html" data-i18n="impressumLink">Impressum</a>
-        <span class="sep" aria-hidden="true">&middot;</span>
-        <button class="lang-toggle" aria-label="Switch language"></button>
-    </footer>
+    <section class="wrap profile" id="about">
+        <img class="portrait" src="img/photo.webp" alt="Florian Höveler" width="208" height="208" loading="lazy">
+        <div>
+            <h2 data-de="Moin, ich bin Flo.">Moin, I’m Flo.</h2>
+            <p data-de="Ich entwickle Webplattformen und kümmere mich auch um den Betrieb. Wenn ein Formular hängt, verfolge ich den Klick durch die API bis zur Postgres-Abfrage.">I build web platforms and keep them running. If a form hangs, I’ll follow the click through the API all the way to the Postgres query.</p>
+            <p data-de="Nebenbei entwickle ich Spiele und animiere Kurzfilme. Da kann mich schon mal die Frage beschäftigen, in welchem Frame ein Fuß den Boden berührt.">I also make games and animate short films. I can spend a surprising amount of time on the exact frame when a foot hits the ground.</p>
+        </div>
+        <dl>
+            <dt>Web</dt>
+            <dd>TypeScript, React, Next.js</dd>
+            <dt>Backend</dt>
+            <dd>Go, Node.js, PostgreSQL</dd>
+            <dt data-de="Betrieb">Infrastructure</dt>
+            <dd>Docker, Kubernetes, Azure</dd>
+        </dl>
+    </section>
+
+    <section class="wrap writing">
+        <div class="section-title">
+            <h2>Blog</h2>
+            <a href="blog/" data-de="Alle Beiträge">All posts</a>
+        </div>
+        <ol class="posts">
+            <li>
+                <a class="post" href="blog/kubernetes-without-the-drama" lang="en">
+                    <img class="stamp" src="img/kubernetes.png" alt="" width="72" height="64">
+                    <span>
+                        <span class="post-meta"><time datetime="2026-05-08">May 8, 2026</time> · 10 min</span>
+                        <span class="post-name">Kubernetes Without the Drama</span>
+                    </span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
+            <li>
+                <a class="post" href="blog/ai-features-need-contracts" lang="en">
+                    <img class="stamp" src="img/contracts.png" alt="" width="72" height="64">
+                    <span>
+                        <span class="post-meta"><time datetime="2026-04-04">April 4, 2026</time> · 5 min</span>
+                        <span class="post-name">AI Features Need Contracts</span>
+                    </span>
+                    <span class="arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
+        </ol>
+    </section>
+
+    <section class="wrap contact" id="contact">
+        <h2 data-de="Kontakt">Contact</h2>
+        <a href="mailto:moin@florianhv.de">moin@florianhv.de<span class="external" aria-hidden="true">↗</span></a>
+        <div>
+            <a href="https://github.com/florianhv">GitHub<span class="external" aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/fhoeveler/">LinkedIn<span class="external" aria-hidden="true">↗</span></a>
+        </div>
+    </section>
 </main>
-
-<script src="js/shared.js"></script>
-<script src="js/main.js"></script>
-
+<footer class="wrap colophon">
+    <span>© 2026 Florian Höveler</span>
+    <a href="impressum.html" data-de="Impressum">Imprint</a>
+    <a href="#top" data-de="Nach oben">Back to top</a>
+</footer>
 </body>
 </html>

@@ -3,24 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impressum - Florian H&ouml;veler</title>
+    <title data-en="Imprint - Florian Höveler">Impressum - Florian Höveler</title>
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#fcf8ed">
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="js/shared.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-
-<main class="page legal">
-    <a href="index.html" class="back" data-reveal style="--d:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        <span data-i18n="back">Zur&uuml;ck</span>
+<body id="top">
+<a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
+<header class="wrap masthead">
+    <a class="brand" aria-label="florianhv" href="./">
+        <img src="./img/flo.png" alt="" width="48" height="48">
+        <span>florianhv</span>
     </a>
-
-    <h1 data-reveal style="--d:60" data-i18n="title">Impressum</h1>
-
-    <section data-reveal style="--d:120">
-        <h2 data-i18n="infoHeading">Angaben gem&auml;&szlig; &sect; 5 DDG</h2>
+    <nav>
+        <a href="./" data-en="Home">Startseite</a>
+    </nav>
+    <div class="settings">
+        <button class="language" type="button" hidden>
+            <span lang="de">DE</span><span aria-hidden="true">/</span><span lang="en">EN</span>
+        </button>
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="moon" width="20" height="20" aria-hidden="true"><use href="img/icons.svg#moon"/></svg>
+            <svg class="sun" width="20" height="20" aria-hidden="true"><use href="img/icons.svg#sun"/></svg>
+        </button>
+    </div>
+</header>
+<main class="reader legal" id="main">
+    <h1 data-en="Imprint">Impressum</h1>
+    <section>
+        <h2 data-en="Information pursuant to § 5 DDG">Angaben gemäß § 5 DDG</h2>
         <p>
             Florian H&ouml;veler<br>
             c/o COCENTER<br>
@@ -28,29 +43,23 @@
             86551 Aichach
         </p>
     </section>
-
-    <section data-reveal style="--d:180">
-        <h2 data-i18n="contactHeading">Kontakt</h2>
-        <p><span data-i18n="emailLabel">E-Mail</span>: <a href="mailto:moin@florianhv.de">moin@florianhv.de</a></p>
+    <section>
+        <h2 data-en="Contact">Kontakt</h2>
+        <p><a href="mailto:moin@florianhv.de">moin@florianhv.de</a></p>
     </section>
-
-    <section data-reveal style="--d:240">
-        <h2 data-i18n="privacyHeading">Datenschutz</h2>
-        <p data-i18n="privacyText">
-            Diese Website erhebt, speichert und verarbeitet keine personenbezogenen Daten.
-            Es werden keine Cookies gesetzt, keine Analyse-Tools eingebunden und keine
-            externen Ressourcen geladen. Die verwendeten Schriftarten werden lokal gehostet.
-        </p>
-        <p data-i18n="privacyCdn">
-            Die Auslieferung erfolgt &uuml;ber Cloudflare (Cloudflare, Inc., USA).
-            Dabei werden technisch bedingt Verbindungsdaten (z.&thinsp;B. IP-Adresse) verarbeitet.
-            Weitere Informationen: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.
+    <section>
+        <h2 data-en="Privacy">Datenschutz</h2>
+        <p data-en="This website does not collect, store, or process any personal data. No cookies are set, no analytics tools are used, and no external resources are loaded. All fonts are self-hosted.">Diese Website erhebt, speichert und verarbeitet keine personenbezogenen Daten. Es werden keine Cookies gesetzt, keine Analyse-Tools eingebunden und keine externen Ressourcen geladen. Die verwendeten Schriftarten werden lokal gehostet.</p>
+        <p>
+            <span data-en="The site is served through Cloudflare (Cloudflare, Inc., USA). For technical reasons, connection data (e.g., IP address) is processed by Cloudflare. More information:">Die Auslieferung erfolgt über Cloudflare (Cloudflare, Inc., USA). Dabei werden technisch bedingt Verbindungsdaten (z. B. IP-Adresse) verarbeitet. Weitere Informationen:</span>
+            <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>
         </p>
     </section>
 </main>
-
-<script src="js/shared.js"></script>
-<script src="js/impressum.js"></script>
-
+<footer class="wrap colophon">
+    <span>© 2026 Florian Höveler</span>
+    <a href="./" data-en="Home">Startseite</a>
+    <a href="#top" data-en="Back to top">Nach oben</a>
+</footer>
 </body>
 </html>

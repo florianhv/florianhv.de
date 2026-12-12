@@ -11,6 +11,7 @@
     <meta property="og:title" content="Start with Postgres">
     <meta property="og:description" content="Why PostgreSQL is usually the fastest path to a solid product.">
     <meta property="og:image" content="https://florianhv.de/img/og-start-with-postgres.jpg">
+    <meta property="og:image:alt" content="Start with Postgres · Florian Höveler’s blog, illustrated with Bremen at night">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
@@ -29,6 +30,9 @@
     <meta property="article:tag" content="Infrastructure">
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <meta name="theme-color" content="#fcf8ed">
+    <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../js/shared.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     <script type="application/ld+json">
     {
@@ -50,24 +54,34 @@
 }
     </script>
 </head>
-<body>
-
-<main class="page article">
-    <a href="./" class="back" data-reveal style="--d:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        Blog
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+    <a class="brand" aria-label="florianhv" href="../">
+        <img src="../img/flo.png" alt="" width="48" height="48">
+        <span>florianhv</span>
     </a>
-
-    <header class="article-header" data-reveal style="--d:60">
-        <h1 class="article-title">Start with Postgres</h1>
-        <div class="article-meta">
-            <time datetime="2026-03-14">March 14, 2026</time>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <span>4 min read</span>
-        </div>
+    <nav>
+        <a href="../">Home</a>
+        <a href="./">Blog</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <div class="settings">
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="moon" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#moon"/></svg>
+            <svg class="sun" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#sun"/></svg>
+        </button>
+    </div>
+</header>
+<main class="reader" id="main">
+<article>
+    <header class="byline">
+        <a class="back" href="./">All posts</a>
+        <img class="stamp" src="../img/postgres.png" alt="" width="72" height="64">
+        <h1>Start with Postgres</h1>
+        <p class="post-meta"><time datetime="2026-03-14">March 14, 2026</time> · 4 min read</p>
     </header>
-
-    <div class="prose" data-reveal style="--d:120">
+    <div class="prose">
         <p>
             A lot of products get distributed way before they get successful.
             Search gets its own cluster. Background jobs get their own store.
@@ -105,7 +119,7 @@
             keep the important parts relational and still give yourself room
             for structured data that hasn't settled yet.
         </p>
-<pre><code>create table jobs (
+<pre tabindex="0"><code>create table jobs (
   id bigint generated always as identity primary key,
   kind text not null,
   payload jsonb not null,
@@ -144,7 +158,7 @@ where payload @&gt; '{"priority":"high"}';</code></pre>
             that shouldn't be recomputed on every request, you can precompute it
             and refresh it when it makes sense.
         </p>
-<pre><code>create materialized view team_stats as
+<pre tabindex="0"><code>create materialized view team_stats as
 select assignee_id, count(*) as open_issues
 from issues
 where status = 'open'
@@ -195,7 +209,7 @@ refresh materialized view concurrently team_stats;</code></pre>
             enforced by the database itself, regardless of which service or
             query path touches the data.
         </p>
-<pre><code>alter table projects enable row level security;
+<pre tabindex="0"><code>alter table projects enable row level security;
 
 create policy tenant_isolation on projects
   for all
@@ -242,9 +256,24 @@ create policy tenant_isolation on projects
             to do more than tables.
         </p>
     </div>
+</article>
+<aside class="next">
+    <h2>Read next</h2>
+    <a class="post" href="the-case-for-vanilla" lang="en">
+        <img class="stamp" src="../img/vanilla.png" alt="" width="72" height="64">
+        <span>
+            <span class="post-meta"><time datetime="2026-03-05">March 5, 2026</time> · 5 min</span>
+            <span class="post-name">The Case for Vanilla</span>
+            <span class="summary">Why this site has no dependencies, and when that's the right call.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+    </a>
+</aside>
 </main>
-
-<script src="../js/shared.js"></script>
-
+<footer class="wrap colophon">
+    <span>© 2026 Florian Höveler</span>
+    <a href="../impressum.html">Imprint</a>
+    <a href="#top">Back to top</a>
+</footer>
 </body>
 </html>
