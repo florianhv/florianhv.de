@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Seagulls Are Optional - Florian H&ouml;veler</title>
+    <meta name="description" content="I redesigned my personal site and ended up worrying about the color of half a seagull.">
+    <link rel="canonical" href="https://florianhv.de/blog/the-seagulls-are-optional">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://florianhv.de/blog/the-seagulls-are-optional">
+    <meta property="og:title" content="The Seagulls Are Optional">
+    <meta property="og:description" content="I redesigned my personal site and ended up worrying about the color of half a seagull.">
+    <meta property="og:image" content="https://florianhv.de/img/og-the-seagulls-are-optional.jpg">
+    <meta property="og:image:alt" content="The Seagulls Are Optional · Florian Höveler’s blog, illustrated with Bremen at night">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-12">
+    <meta property="article:author" content="Florian H&ouml;veler">
+    <meta property="article:section" content="Web Development">
+    <meta property="article:tag" content="Canvas">
+    <meta property="article:tag" content="Pixel Art">
+    <meta property="article:tag" content="JavaScript">
+    <meta property="article:tag" content="Animation">
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <meta name="theme-color" content="#fcf8ed">
+    <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../js/shared.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "The Seagulls Are Optional",
+        "description": "I redesigned my personal site and ended up worrying about the color of half a seagull.",
+        "image": "https://florianhv.de/img/og-the-seagulls-are-optional.jpg",
+        "datePublished": "2026-12-12",
+        "author": {
+            "@type": "Person",
+            "name": "Florian H\u00f6veler",
+            "url": "https://florianhv.de"
+        },
+        "publisher": {
+            "@type": "Person",
+            "name": "Florian H\u00f6veler"
+        },
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://florianhv.de/blog/the-seagulls-are-optional"
+    }
+    </script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+    <a class="brand" aria-label="florianhv" href="../">
+        <img src="../img/flo.png" alt="" width="48" height="48">
+        <span>florianhv</span>
+    </a>
+    <nav>
+        <a href="../">Home</a>
+        <a href="./">Blog</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <div class="settings">
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="moon" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#moon"/></svg>
+            <svg class="sun" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#sun"/></svg>
+        </button>
+    </div>
+</header>
+<main class="reader" id="main">
+<article>
+    <header class="byline">
+        <a class="back" href="./">All posts</a>
+        <img class="stamp" src="../img/seagulls.png" alt="" width="72" height="64">
+        <h1>The Seagulls Are Optional</h1>
+        <p class="post-meta"><time datetime="2026-12-12">December 12, 2026</time> · 5 min read</p>
+    </header>
+    <div class="prose">
+        <p>
+            Back in March, I wrote that adding a framework to this site would
+            <a href="the-case-for-vanilla">just add moving parts</a>.
+        </p>
+        <p>
+            I stand by that.
+        </p>
+        <p>
+            The seven seagulls are unrelated.
+        </p>
+        <p>
+            One of the examples in that post was the JavaScript that made my
+            photo tilt when you moved your mouse over it. That code is gone.
+            There's a function called
+            <a href="https://github.com/florianhv/florianhv.de/blob/757ef68c05fb770cd1c5954716bcf567ec7c4e52/js/bremen.js#L96-L133"><code>drawGulls</code></a>
+            now.
+        </p>
+
+        <h2>A bit about me</h2>
+        <p>
+            The old version of this site said "I design, build, and maintain
+            production web platforms across the full stack." Which is true. I
+            could also have swapped out my name and photo and had a reasonably
+            accurate personal website for quite a few developers I know.
+        </p>
+        <p>
+            I think the "<span lang="de">moin</span>" in my email address told
+            you more about me than that entire paragraph did.
+        </p>
+        <p>
+            I live in Bremen. I also make games and animate short films in my
+            spare time. Neither of those hobbies made it onto my personal
+            website. Azure did.
+        </p>
+        <p>
+            So when I redesigned the <a href="../">homepage</a>, I figured it
+            would be nice to have a little pixel art version of Bremen on
+            there. The cathedral, a few houses along the Weser, a ship. I was
+            pretty happy with how that turned out.
+        </p>
+
+        <h2>I got a little carried away</h2>
+        <p>
+            If you look at the cathedral, there's a clock on each tower.
+            There's also a perfectly readable version of the current time in
+            Bremen right above my name. And once you put a clock on a page that
+            already tells you what time it is, it feels a bit silly to have it
+            tell you a different time.
+        </p>
+        <p>
+            The hands are two SVG paths. I was already using
+            <code>Intl.DateTimeFormat</code> with <code>Europe/Berlin</code>
+            for the text, so I just use the same hour and minute to rotate the
+            hands. Both towers reference the same pair of hands with
+            <code>&lt;use&gt;</code>.
+        </p>
+        <p>
+            The angle of the hour hand is <code>hour&nbsp;*&nbsp;30&nbsp;+&nbsp;minute&nbsp;/&nbsp;2</code>
+            degrees. At 2:58 you want it one degree short of the three. Leave
+            the minutes out of that calculation and it's still pointing
+            straight at the two.
+        </p>
+        <p>
+            The hand is three pixels long, by the way.
+        </p>
+
+        <h2>The problem with streetlights</h2>
+        <p>
+            On my phone, the Weser ended in a perfectly straight horizontal
+            line. You could tell exactly where the image stopped and the
+            background color of the page started. So the image got another 75
+            rows of pixels to let the reflections fade out gradually.
+        </p>
+        <p>
+            At that point I wanted to see the water move.
+        </p>
+        <p>
+            Most of what looks like moving water is a strip of the artwork
+            drawn onto a canvas one row of pixels at a time. Each row moves a
+            little to the left or right. The rows closer to you move further.
+            The little bits of light on the water are rectangles, one pixel
+            high, that get wider and brighter as a wave comes up.
+        </p>
+        <p>
+            In dark mode there are nine streetlights along the river. They
+            flicker a bit. If you give all nine lights the same animation, it
+            looks like there's something seriously wrong with the power grid in
+            Bremen. So the brightness of a streetlight depends on where it is.
+        </p>
+<pre tabindex="0"><code>function lamplight(x, time) {
+  return 0.65
+    + 0.2 * Math.sin(time * 1.7 + x)
+    + 0.15 * Math.sin(
+      time * 3.2 + x * 0.6
+    );
+}</code></pre>
+        <p>
+            Say I'm drawing the lamp at <code>x&nbsp;=&nbsp;546</code>. I call
+            <code>lamplight(546,&nbsp;time)</code>. A bit of its reflection happens
+            to be six pixels to the left, at <code>x&nbsp;=&nbsp;540</code>. I still
+            call <code>lamplight(546,&nbsp;time)</code>.
+        </p>
+        <p>
+            The reflection moves. The streetlight doesn't. Each little
+            rectangle gets brighter and darker as the water moves, but the part
+            of its brightness that comes from the lamp stays in sync. I don't
+            have to store the current brightness of each lamp anywhere. In
+            fact, the code
+            <a href="https://github.com/florianhv/florianhv.de/blob/757ef68c05fb770cd1c5954716bcf567ec7c4e52/js/bremen.js#L175-L177">draws the river first</a>.
+        </p>
+
+        <h2>Half a seagull</h2>
+        <p>
+            Getting the clouds and the seagulls to disappear behind the
+            cathedral is fairly straightforward. I use the sky as a mask.
+            There's a cathedral-shaped hole in it.
+        </p>
+        <p>
+            The moon is a bit more interesting.
+        </p>
+        <img class="frames" src="../img/gull-moon.png" width="140" height="28" loading="lazy"
+             alt="A pale gull crosses the edge of the moon. In the middle frame the tip of one wing is already dark.">
+        <p>
+            A light gray seagull is easy to see against a dark sky. You can
+            barely see it in front of the moon. You could check whether the
+            bird is inside the circle and switch to a darker sprite. What do
+            you do in the middle frame?
+        </p>
+        <p>
+            Canvas has a blend mode called <code>difference</code>. If you
+            draw white over a pixel using that blend mode, you get the inverse
+            of that pixel. The birds are close enough to white that setting
+            <code>ctx.globalCompositeOperation</code> to
+            <code>'difference'</code> before drawing them at night does exactly
+            what I want. The tip of the wing turns dark a few frames before the
+            rest of the bird does.
+        </p>
+        <p>
+            I particularly like that <code>drawGulls</code> has no idea where
+            the moon is.
+        </p>
+
+        <h2>Still vanilla</h2>
+        <p>
+            There's still no <code>package.json</code> and no build step. The
+            animation runs at 20 frames per second and stops when you scroll
+            past it or switch tabs. If you have reduced motion enabled, you get
+            the static image and the browser doesn't even request the sprite
+            sheet.
+        </p>
+        <p>
+            You can also pause the animation yourself. If you leave it paused
+            for five minutes and come back, the seagull will be exactly where
+            you left it. Both clocks will have moved on by five minutes.
+        </p>
+        <p>
+            At the end of that post in March I wrote that once maintaining a
+            bunch of HTML files by hand gets tedious, a static site generator
+            starts earning its keep.
+        </p>
+        <p>
+            This is the fifth post on this blog. The title appears twice in the
+            HTML of the blog index alone. Once in the list of posts and once in
+            a block of JSON-LD. There's another copy on the homepage. I can
+            make a pretty good case for automating that.
+        </p>
+        <p>
+            I'd have a much harder time making a case for the seagulls.
+        </p>
+        <p>
+            Nobody has ever visited a developer's personal website and thought,
+            "You know what's missing here? Seagulls."
+        </p>
+        <p>
+            But it's my website. And I wanted seagulls.
+        </p>
+    </div>
+</article>
+<aside class="next">
+    <h2>Read next</h2>
+    <a class="post" href="the-case-for-vanilla" lang="en">
+        <img class="stamp" src="../img/vanilla.png" alt="" width="72" height="64">
+        <span>
+            <span class="post-meta"><time datetime="2026-03-05">March 5, 2026</time> · 5 min</span>
+            <span class="post-name">The Case for Vanilla</span>
+            <span class="summary">Why this site has no dependencies, and when that's the right call.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+    </a>
+</aside>
+</main>
+<footer class="wrap colophon">
+    <span>© 2026 Florian Höveler</span>
+    <a href="../impressum.html">Imprint</a>
+    <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

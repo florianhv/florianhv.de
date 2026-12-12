@@ -414,6 +414,7 @@ html[lang="de"] .language [lang="de"], html[lang="en"] .language [lang="en"] {
 }
 
 .prose p + p, .legal p + p { margin-top: 1.2em; }
+.prose .frames { width: 100%; height: auto; margin-block: 1.5em; image-rendering: pixelated; }
 .prose ul { padding-left: 1.3em; }
 .prose li + li { margin-top: 0.4em; }
 .prose a, .legal a { text-decoration: underline; text-decoration-thickness: 1px; color: var(--link); }
