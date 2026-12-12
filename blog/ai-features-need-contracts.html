@@ -11,6 +11,7 @@
     <meta property="og:title" content="AI Features Need Contracts">
     <meta property="og:description" content="Why schema design, validation, and evals matter more than the demo.">
     <meta property="og:image" content="https://florianhv.de/img/og-ai-features-need-contracts.jpg">
+    <meta property="og:image:alt" content="AI Features Need Contracts · Florian Höveler’s blog, illustrated with Bremen at night">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
@@ -28,6 +29,9 @@
     <meta property="article:tag" content="Evaluation">
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <meta name="theme-color" content="#fcf8ed">
+    <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../js/shared.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     <script type="application/ld+json">
 {
@@ -49,24 +53,34 @@
 }
     </script>
 </head>
-<body>
-
-<main class="page article">
-    <a href="./" class="back" data-reveal style="--d:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        Blog
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+    <a class="brand" aria-label="florianhv" href="../">
+        <img src="../img/flo.png" alt="" width="48" height="48">
+        <span>florianhv</span>
     </a>
-
-    <header class="article-header" data-reveal style="--d:60">
-        <h1 class="article-title">AI Features Need Contracts</h1>
-        <div class="article-meta">
-            <time datetime="2026-04-04">April 4, 2026</time>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <span>5 min read</span>
-        </div>
+    <nav>
+        <a href="../">Home</a>
+        <a href="./">Blog</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <div class="settings">
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="moon" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#moon"/></svg>
+            <svg class="sun" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#sun"/></svg>
+        </button>
+    </div>
+</header>
+<main class="reader" id="main">
+<article>
+    <header class="byline">
+        <a class="back" href="./">All posts</a>
+        <img class="stamp" src="../img/contracts.png" alt="" width="72" height="64">
+        <h1>AI Features Need Contracts</h1>
+        <p class="post-meta"><time datetime="2026-04-04">April 4, 2026</time> · 5 min read</p>
     </header>
-
-    <div class="prose" data-reveal style="--d:120">
+    <div class="prose">
 <p>
     The fastest way to impress people with an AI feature is to show a demo.
     Point a model at an image or a block of messy text, extract a few fields,
@@ -131,7 +145,7 @@
     and nested shapes. That is not glamour work, but it is where reliability
     starts.
 </p>
-<pre><code>{
+<pre tabindex="0"><code>{
   "type": "object",
   "required": ["brand", "category", "confidence"],
   "additionalProperties": false,
@@ -236,9 +250,24 @@
     <li><a href="https://developers.openai.com/cookbook/examples/evaluation/use-cases/structured-outputs-evaluation/" target="_blank" rel="noopener">OpenAI structured outputs eval example</a></li>
 </ul>
     </div>
+</article>
+<aside class="next">
+    <h2>Read next</h2>
+    <a class="post" href="start-with-postgres" lang="en">
+        <img class="stamp" src="../img/postgres.png" alt="" width="72" height="64">
+        <span>
+            <span class="post-meta"><time datetime="2026-03-14">March 14, 2026</time> · 4 min</span>
+            <span class="post-name">Start with Postgres</span>
+            <span class="summary">Why PostgreSQL is usually the fastest path to a solid product.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+    </a>
+</aside>
 </main>
-
-<script src="../js/shared.js"></script>
-
+<footer class="wrap colophon">
+    <span>© 2026 Florian Höveler</span>
+    <a href="../impressum.html">Imprint</a>
+    <a href="#top">Back to top</a>
+</footer>
 </body>
 </html>

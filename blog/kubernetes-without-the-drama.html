@@ -11,6 +11,7 @@
     <meta property="og:title" content="Kubernetes Without the Drama">
     <meta property="og:description" content="Why I like RKE2 when Kubernetes needs to be boring infrastructure.">
     <meta property="og:image" content="https://florianhv.de/img/og-kubernetes-without-the-drama.jpg">
+    <meta property="og:image:alt" content="Kubernetes Without the Drama · Florian Höveler’s blog, illustrated with Bremen at night">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/jpeg">
@@ -28,6 +29,9 @@
     <meta property="article:tag" content="Operations">
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
     <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+    <meta name="theme-color" content="#fcf8ed">
+    <link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script src="../js/shared.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     <script type="application/ld+json">
     {
@@ -56,24 +60,34 @@
     }
     </script>
 </head>
-<body>
-
-<main class="page article">
-    <a href="./" class="back" data-reveal style="--d:0">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        Blog
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap masthead">
+    <a class="brand" aria-label="florianhv" href="../">
+        <img src="../img/flo.png" alt="" width="48" height="48">
+        <span>florianhv</span>
     </a>
-
-    <header class="article-header" data-reveal style="--d:60">
-        <h1 class="article-title">Kubernetes Without the Drama</h1>
-        <div class="article-meta">
-            <time datetime="2026-05-08">May 8, 2026</time>
-            <span class="sep" aria-hidden="true">&middot;</span>
-            <span>10 min read</span>
-        </div>
+    <nav>
+        <a href="../">Home</a>
+        <a href="./">Blog</a>
+        <a href="../#contact">Contact</a>
+    </nav>
+    <div class="settings">
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="moon" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#moon"/></svg>
+            <svg class="sun" width="20" height="20" aria-hidden="true"><use href="../img/icons.svg#sun"/></svg>
+        </button>
+    </div>
+</header>
+<main class="reader" id="main">
+<article>
+    <header class="byline">
+        <a class="back" href="./">All posts</a>
+        <img class="stamp" src="../img/kubernetes.png" alt="" width="72" height="64">
+        <h1>Kubernetes Without the Drama</h1>
+        <p class="post-meta"><time datetime="2026-05-08">May 8, 2026</time> · 10 min read</p>
     </header>
-
-    <div class="prose" data-reveal style="--d:120">
+    <div class="prose">
         <p>
             Kubernetes has a way of making normal work sound heavier than it
             is. A process becomes a pod. A port becomes a service. A restart
@@ -162,7 +176,7 @@
             cloud-init, or a plain provisioning script. You can read it over SSH
             without opening a dashboard. You can diff it. You can explain it.
         </p>
-<pre><code>token: "replace-with-a-long-random-secret"
+<pre tabindex="0"><code>token: "replace-with-a-long-random-secret"
 
 tls-san:
   - "k8s.example.com"
@@ -188,7 +202,7 @@ etcd-s3-folder: "cluster-a"</code></pre>
             RKE2 also has an agent config for worker nodes. That one should be
             even more boring:
         </p>
-<pre><code>server: https://k8s.example.com:9345
+<pre tabindex="0"><code>server: https://k8s.example.com:9345
 token: "same-secret-or-agent-token"
 
 node-label:
@@ -242,7 +256,7 @@ node-label:
             When should traffic arrive? What counts as stuck? How should the app
             shut down?
         </p>
-<pre><code>apiVersion: apps/v1
+<pre tabindex="0"><code>apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: web
@@ -350,7 +364,7 @@ spec:
             move around. Deployments can roll. The caller doesn't need to know
             which node currently runs the container.
         </p>
-<pre><code>apiVersion: v1
+<pre tabindex="0"><code>apiVersion: v1
 kind: Service
 metadata:
   name: web
@@ -401,7 +415,7 @@ spec:
             developer should not have to guess how a database URL gets into a
             pod.
         </p>
-<pre><code>apiVersion: v1
+<pre tabindex="0"><code>apiVersion: v1
 kind: Secret
 metadata:
   name: web-env
@@ -565,9 +579,24 @@ stringData:
             <li><a href="https://kubernetes.io/docs/concepts/security/secrets-good-practices/" target="_blank" rel="noopener">Kubernetes Secrets good practices</a></li>
         </ul>
     </div>
+</article>
+<aside class="next">
+    <h2>Read next</h2>
+    <a class="post" href="ai-features-need-contracts" lang="en">
+        <img class="stamp" src="../img/contracts.png" alt="" width="72" height="64">
+        <span>
+            <span class="post-meta"><time datetime="2026-04-04">April 4, 2026</time> · 5 min</span>
+            <span class="post-name">AI Features Need Contracts</span>
+            <span class="summary">Why schema design, validation, and evals matter more than the demo.</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+    </a>
+</aside>
 </main>
-
-<script src="../js/shared.js"></script>
-
+<footer class="wrap colophon">
+    <span>© 2026 Florian Höveler</span>
+    <a href="../impressum.html">Imprint</a>
+    <a href="#top">Back to top</a>
+</footer>
 </body>
 </html>
