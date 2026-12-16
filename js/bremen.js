@@ -8,6 +8,14 @@ const skyHeight = 216;
 const gullRow = waterHeight + 3 * skyHeight;
 const gullWidth = 18;
 const gullHeight = 12;
+const shipRow = gullRow + 3 * gullHeight;
+const shipWidth = 135;
+const shipHeight = 92;
+const shipFrames = 5;
+const berth = { x: 259, y: 173 };
+const bankHeight = shoreY - berth.y;
+const wakeLength = 52;
+const shipExit = canvas.width + wakeLength;
 const frameDuration = 1000 / 20;
 const lamps = [387, 440, 493, 546, 599, 652, 705, 758, 811];
 const panes = [
@@ -79,7 +87,6 @@ function reflections(night) {
                 glint(x, 4 + depth * 0.23, 4.7, 1, amber, x);
             }
         }
-        if (depth > 21 && depth < 36) glint(315, 60, 4, 0.7, sky);
         for (let i = 0; i < 7; i++) glint(night ? 497 : 518, 32 + depth * 1.1, 5.3, 1, sky);
     }
     return ripples;
@@ -132,7 +139,32 @@ function drawSky(sheet, night, time) {
     ctx.globalCompositeOperation = 'source-over';
 }
 
-function drawRiver(sheet, ripples, time) {
+function riverLeft() {
+    const { left, width } = skyline.getBoundingClientRect();
+    return width ? Math.floor(-left * canvas.width / width) : 0;
+}
+
+function drawWake(sheet, ship, night, time) {
+    const waterline = ship.y + shipHeight - 1;
+    for (let d = 0; d < 36; d++) {
+        const wave = Math.sin(d * 1.7 + time * 2.4) + Math.cos(d * 0.73 - time * 1.6);
+        const shift = Math.round(wave * (1 + d * 0.23));
+        const row = shipRow + shipHeight - 1 - Math.round(d * 1.75);
+        ctx.globalAlpha = (0.53 + 0.18 * wave) * (1 - d / 36);
+        ctx.drawImage(sheet, ship.sourceX, row, shipWidth, 1, ship.x + shift, waterline + d + 1, shipWidth, 1);
+    }
+
+    ctx.fillStyle = night ? '#c1e1ee' : '#fff9dd';
+    for (let i = 0; i < 36; i++) {
+        const age = (time * 0.24 + i * 0.618) % 1;
+        const x = (i % 2 ? 108 : 16) - age * (wakeLength + 16);
+        const depth = 1 + age * (3 + i % 9);
+        ctx.globalAlpha = (1 - age) * (0.7 + 0.25 * Math.sin(i + time * 4));
+        ctx.fillRect(ship.x + Math.round(x), waterline + Math.round(depth), 2 + i % 7, 1);
+    }
+}
+
+function drawRiver(sheet, ripples, time, ship, night) {
     const width = sheet.width;
     ctx.drawImage(sheet, 0, 0, width, waterHeight, 0, shoreY, width, waterHeight);
     ctx.globalCompositeOperation = 'source-atop';
@@ -153,6 +185,7 @@ function drawRiver(sheet, ripples, time) {
         ctx.fillStyle = ripple.color;
         ctx.fillRect(Math.round(x), shoreY + ripple.depth, span, 1);
     }
+    drawWake(sheet, ship, night, time);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
 }
@@ -162,6 +195,7 @@ function animate() {
     const motion = matchMedia('(prefers-reduced-motion: no-preference)');
     const city = new Image();
     const sheet = new Image();
+    let shipX;
     let visible = false;
     let paused = false;
     let night;
@@ -171,12 +205,19 @@ function animate() {
     let time = 0;
 
     function paint() {
+        const bob = Math.round(0.94 * Math.sin(time * 1.72) + 0.46 * Math.sin(time * 2.35));
+        const pose = Math.floor(time * 6) % shipFrames;
+        const ship = { x: Math.round(shipX), y: berth.y + bob, sourceX: pose * shipWidth };
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawSky(sheet, night, time);
-        drawRiver(sheet, ripples, time);
+        drawRiver(sheet, ripples, time, ship, night);
         if (night) illuminate(time);
         ctx.globalAlpha = 1;
+        ctx.drawImage(sheet, ship.sourceX, shipRow, shipWidth, shipHeight,
+            ship.x, ship.y, shipWidth, shipHeight);
         ctx.globalCompositeOperation = 'destination-over';
+        ctx.drawImage(sheet, shipFrames * shipWidth, shipRow, shipWidth, bankHeight,
+            berth.x, berth.y, shipWidth, bankHeight);
         ctx.drawImage(city, 0, 0);
         ctx.globalCompositeOperation = 'source-over';
     }
@@ -187,7 +228,13 @@ function animate() {
         if (delta < frameDuration) return;
         const elapsed = delta - delta % frameDuration;
         previous += elapsed;
-        time += elapsed / 1000;
+        const seconds = elapsed / 1000;
+        time += seconds;
+        shipX += 10 * seconds;
+        if (shipX >= shipExit) {
+            const entry = riverLeft() - shipWidth;
+            shipX = entry + (shipX - shipExit) % (shipExit - entry);
+        }
         paint();
     }
 
@@ -206,7 +253,8 @@ function animate() {
             ripples = reflections(night);
         }
         if (!city.complete || !city.naturalWidth || !sheet.complete) return;
-        if (sheet.naturalWidth !== canvas.width || sheet.naturalHeight !== gullRow + 3 * gullHeight) return;
+        if (sheet.naturalWidth !== canvas.width || sheet.naturalHeight !== shipRow + shipHeight) return;
+        shipX ??= Math.max(berth.x, riverLeft() + 12);
         paint();
         canvas.hidden = button.hidden = false;
         previous = performance.now();
